@@ -1,0 +1,43 @@
+## Interface: 16001
+## Title: BayzUI - Druid Forms
+## Title-enUS: BayzUI - Druid Forms
+## Title-koKR: BayzUI - Druid Forms
+## Title-deDE: BayzUI - Druid Forms
+## Title-frFR: BayzUI - Druid Forms
+## Title-esES: BayzUI - Druid Forms
+## Title-esMX: BayzUI - Druid Forms
+## Title-ruRU: BayzUI - Druid Forms
+## Title-zhCN: BayzUI - Druid Forms
+## Title-zhTW: BayzUI - Druid Forms
+## Notes: One key for the right druid form: water, outdoors, indoors or combat. (/bzdf)
+## Notes-enUS: One key for the right druid form: water, outdoors, indoors or combat. (/bzdf)
+## Notes-koKR: 단축키 하나로 상황(물속·야외·실내·전투)에 맞는 드루이드 변신을 합니다. (/bzdf, /드루이드)
+## Notes-deDE: Eine Taste für die passende Druidengestalt: Wasser, draußen, drinnen oder Kampf. (/bzdf)
+## Notes-frFR: Une touche pour la bonne forme de druide : eau, extérieur, intérieur ou combat. (/bzdf)
+## Notes-esES: Una tecla para la forma de druida adecuada: agua, exterior, interior o combate. (/bzdf)
+## Notes-esMX: Una tecla para la forma de druida adecuada: agua, exterior, interior o combate. (/bzdf)
+## Notes-ruRU: Одна клавиша для подходящего облика друида: вода, улица, помещение или бой. (/bzdf)
+## Notes-zhCN: 一个键按情况（水中、户外、室内、战斗）切换合适的德鲁伊形态。(/bzdf)
+## Notes-zhTW: 一個鍵依情況（水中、戶外、室內、戰鬥）切換合適的德魯伊形態。(/bzdf)
+## X-License: GPL-3.0
+## X-Website: https://github.com/BayzUI/BayzUI-DruidForms
+## Author: BayzUI
+## Version: 1.0.0
+## Category: BayzUI
+## X-Donate: https://buymeacoffee.com/qqhrqqhr2
+## IconTexture: Interface\AddOns\BayzUI-DruidForms\Media\Icon
+## AddonCompartmentFunc: BayzUI_DruidForms_OnAddonCompartmentClick
+## X-Curse-Project-ID: 1785738
+## SavedVariables: BayzUI_DruidFormsDB, BayzUI_DruidFormsV2, BayzUI_SharedData, BayzUI_ShareStore_DruidForms
+
+Libs\BayzUIGamePad\GamePad.lua
+Libs\BayzUISkin\Skin.lua
+Libs\BayzUIShare\Share.lua
+Libs\BayzUISettings\Settings.lua
+Core\Init.lua
+Core\Locales.lua
+Core\UIKit.lua
+Modules\Forms.lua
+Core\Rollback.lua
+UI\LanguageDropdown.lua
+UI\OptionsWindow.lua

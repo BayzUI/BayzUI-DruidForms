@@ -1,0 +1,9 @@
+<Bindings>
+  <Binding name="CLICK BayzUIDruidFormsButton:LeftButton" header="BAYZUIDRUIDFORMS" category="ADDONS"/>
+  <Binding name="CLICK BayzUIDruidForms_bear:LeftButton" category="ADDONS"/>
+  <Binding name="CLICK BayzUIDruidForms_cat:LeftButton" category="ADDONS"/>
+  <Binding name="CLICK BayzUIDruidForms_aquatic:LeftButton" category="ADDONS"/>
+  <Binding name="CLICK BayzUIDruidForms_travel:LeftButton" category="ADDONS"/>
+  <Binding name="CLICK BayzUIDruidForms_moonkin:LeftButton" category="ADDONS"/>
+  <Binding name="CLICK BayzUIDruidForms_caster:LeftButton" category="ADDONS"/>
+</Bindings>
