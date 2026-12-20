@@ -26,21 +26,49 @@ ns.Style = {
 }
 
 ns.DEFAULTS = {
-    language      = "auto",
-    combatForm    = "bear",
-    combatReshift = false,
-    useAquatic    = true,
-    outdoorForm   = "travel",
-    indoorCat     = true,
-    combatPrep    = false,
-    catProwl      = false,
-    useWheel      = true,
-    useModifiers  = true,
-    shiftForm     = "bear",
-    ctrlForm      = "cat",
-    showButton   = true,
-    buttonSize   = 40,
-    buttonPos    = nil,
+    language           = "auto",
+    combatForm         = "bear",
+    combatReshift      = false,
+    shiftMode          = "safe",
+    useAquatic         = true,
+    outdoorForm        = "travel",
+    indoorCat          = true,
+    combatPrep         = false,
+    catProwl           = false,
+    useWheel           = true,
+    wheelRadius        = 96,
+    wheelDeadzone      = 36,
+    wheelHoldDelay     = 200,
+    wheelOpacity       = 90,
+    wheelShowMana      = true,
+    useModifiers       = true,
+    shiftForm          = "bear",
+    ctrlForm           = "cat",
+    preferredMount     = 0,
+    showButton         = true,
+    buttonSize         = 40,
+    buttonAlpha        = 100,
+    lockButton         = false,
+    showTickBar        = false,
+    buttonPos          = nil,
+    showManaBar        = true,
+    manaBarOnlyShifted = true,
+    manaBarHideFull    = false,
+    manaBarShowShifts  = true,
+    manaBarWidth       = 180,
+    manaBarHeight      = 18,
+    manaBarAlpha       = 95,
+    manaBarLock        = false,
+    manaBarPos         = nil,
+    showFormBar        = false,
+    formBarOrientation = "horizontal",
+    formBarSize        = 36,
+    formBarAlpha       = 100,
+    formBarLock        = false,
+    formBarShowCancel  = true,
+    formBarShowMount   = false,
+    formBarShowLabels  = true,
+    formBarPos         = nil,
 }
 
 function ns.IsSecret(value)
@@ -120,6 +148,19 @@ function ns.FitText(fs, text, maxWidth, baseSize, minSize)
     end
 end
 
+local VALID_POINTS = {
+    CENTER = true, TOP = true, BOTTOM = true, LEFT = true, RIGHT = true,
+    TOPLEFT = true, TOPRIGHT = true, BOTTOMLEFT = true, BOTTOMRIGHT = true,
+}
+
+function ns.IsValidPos(pos)
+    return type(pos) == "table"
+        and VALID_POINTS[pos[1]] == true
+        and VALID_POINTS[pos[2]] == true
+        and type(pos[3]) == "number" and math.abs(pos[3]) < math.huge
+        and type(pos[4]) == "number" and math.abs(pos[4]) < math.huge
+end
+
 function ns:InitDB()
     if type(_G.BayzUI_DruidFormsDB) ~= "table" then _G.BayzUI_DruidFormsDB = {} end
     local db = _G.BayzUI_DruidFormsDB
@@ -132,11 +173,43 @@ function ns:InitDB()
         if db[key] == nil then db[key] = value end
     end
     db.buttonSize = math.max(24, math.min(64, tonumber(db.buttonSize) or 40))
+    db.buttonAlpha = math.max(30, math.min(100, tonumber(db.buttonAlpha) or 100))
+    db.wheelRadius = math.max(64, math.min(160, tonumber(db.wheelRadius) or 96))
+    db.wheelDeadzone = math.max(16, math.min(64, tonumber(db.wheelDeadzone) or 36))
+    db.wheelHoldDelay = math.max(100, math.min(500, tonumber(db.wheelHoldDelay) or 200))
+    db.wheelOpacity = math.max(50, math.min(100, tonumber(db.wheelOpacity) or 90))
+    db.wheelShowMana = db.wheelShowMana ~= false
+    db.preferredMount = math.max(0, math.floor(tonumber(db.preferredMount) or 0))
+    db.lockButton = db.lockButton and true or false
+    db.showTickBar = db.showTickBar and true or false
+
+    db.showManaBar = db.showManaBar ~= false
+    db.manaBarOnlyShifted = db.manaBarOnlyShifted ~= false
+    db.manaBarHideFull = db.manaBarHideFull and true or false
+    db.manaBarShowShifts = db.manaBarShowShifts ~= false
+    db.manaBarWidth = math.max(120, math.min(300, tonumber(db.manaBarWidth) or 180))
+    db.manaBarHeight = math.max(14, math.min(28, tonumber(db.manaBarHeight) or 18))
+    db.manaBarAlpha = math.max(30, math.min(100, tonumber(db.manaBarAlpha) or 95))
+    db.manaBarLock = db.manaBarLock and true or false
+
+    db.showFormBar = db.showFormBar and true or false
+    db.formBarSize = math.max(24, math.min(56, tonumber(db.formBarSize) or 36))
+    db.formBarAlpha = math.max(30, math.min(100, tonumber(db.formBarAlpha) or 100))
+    db.formBarLock = db.formBarLock and true or false
+    db.formBarShowCancel = db.formBarShowCancel ~= false
+    db.formBarShowMount = db.formBarShowMount and true or false
+    db.formBarShowLabels = db.formBarShowLabels ~= false
+
+    if db.buttonPos ~= nil and not ns.IsValidPos(db.buttonPos) then db.buttonPos = nil end
+    if db.manaBarPos ~= nil and not ns.IsValidPos(db.manaBarPos) then db.manaBarPos = nil end
+    if db.formBarPos ~= nil and not ns.IsValidPos(db.formBarPos) then db.formBarPos = nil end
 
     local CHOICES = {
         combatForm = { bear = true, cat = true, caster = true, moonkin = true },
         outdoorForm = { travel = true, mount = true, cat = true },
         shiftForm = { bear = true, cat = true, travel = true, aquatic = true, moonkin = true, mount = true },
+        shiftMode = { safe = true, powershift = true, toggle = true },
+        formBarOrientation = { horizontal = true, vertical = true },
     }
     CHOICES.ctrlForm = CHOICES.shiftForm
     for key, allowed in pairs(CHOICES) do

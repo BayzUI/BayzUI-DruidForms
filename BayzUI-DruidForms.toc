@@ -38,6 +38,7 @@ Core\Init.lua
 Core\Locales.lua
 Core\UIKit.lua
 Modules\Forms.lua
+Modules\ManaBar.lua
+Modules\FormBar.lua
 Core\Rollback.lua
-UI\LanguageDropdown.lua
 UI\OptionsWindow.lua

@@ -19,7 +19,7 @@ function ns:InitDB()
                     db[key] = value
                 end
             end
-            for from, to in pairs({buttonPos="buttonPos", place="optionsPlace"}) do
+            for from, to in pairs({buttonPos="buttonPos", place="cfgPoint"}) do
                 local pos = source[from]
                 if pos == nil then
                     db[to] = nil
@@ -38,9 +38,11 @@ end
 local keys = {"bear", "cat", "aquatic", "travel", "moonkin", "caster"}
 local buttons = {}
 local condition = { aquatic = "[swimming] ", travel = "[outdoors] " }
-local scan = ns.ScanForms
-function ns.ScanForms()
-    scan()
+local function updateRollbackButtons()
+    if ns.InCombat and ns.InCombat() then
+        if ns.RunAfterCombat then ns.RunAfterCombat("rollbackButtons", updateRollbackButtons) end
+        return
+    end
     for _, key in ipairs(keys) do
         local name = "BayzUIDruidForms_" .. key
         local button = buttons[key]
@@ -64,4 +66,10 @@ function ns.ScanForms()
         button:SetAttribute("macrotext1", text)
         _G["BINDING_NAME_CLICK " .. name .. ":LeftButton"] = ns:L("form_" .. key)
     end
+end
+
+local scan = ns.ScanForms
+function ns.ScanForms(...)
+    scan(...)
+    updateRollbackButtons()
 end
