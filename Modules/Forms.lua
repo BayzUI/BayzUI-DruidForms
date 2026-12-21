@@ -2060,8 +2060,15 @@ local function createTickBar()
     tickBar:Hide()
 
     local ev = CreateFrame("Frame")
-    for _, evName in ipairs({ "UNIT_POWER_UPDATE", "UNIT_POWER_FREQUENT", "UPDATE_SHAPESHIFT_FORM", "PLAYER_ENTERING_WORLD" }) do
+    for _, evName in ipairs({ "UPDATE_SHAPESHIFT_FORM", "PLAYER_ENTERING_WORLD" }) do
         pcall(ev.RegisterEvent, ev, evName)
+    end
+    for _, evName in ipairs({ "UNIT_POWER_UPDATE", "UNIT_POWER_FREQUENT" }) do
+        if type(ev.RegisterUnitEvent) == "function" then
+            pcall(ev.RegisterUnitEvent, ev, evName, "player")
+        else
+            pcall(ev.RegisterEvent, ev, evName)
+        end
     end
     ev:SetScript("OnEvent", function(_, event, unit, powerToken)
         local db = ns.db

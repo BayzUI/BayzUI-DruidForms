@@ -305,11 +305,17 @@ function ns.InitManaBar()
     if not eventFrame then
         local ev = CreateFrame("Frame")
         for _, name in ipairs({
-            "UNIT_POWER_UPDATE", "UNIT_POWER_FREQUENT", "UNIT_MAXPOWER",
             "UPDATE_SHAPESHIFT_FORM", "PLAYER_ENTERING_WORLD",
             "SPELLS_CHANGED", "PLAYER_TALENT_UPDATE",
         }) do
             pcall(ev.RegisterEvent, ev, name)
+        end
+        for _, name in ipairs({ "UNIT_POWER_UPDATE", "UNIT_POWER_FREQUENT", "UNIT_MAXPOWER" }) do
+            if type(ev.RegisterUnitEvent) == "function" then
+                pcall(ev.RegisterUnitEvent, ev, name, "player")
+            else
+                pcall(ev.RegisterEvent, ev, name)
+            end
         end
         ev:SetScript("OnEvent", function(_, event, unit, powerToken)
             if not (ns.db and ns.db.showManaBar) then

@@ -376,10 +376,16 @@ function ns.InitFormBar()
         local ev = CreateFrame("Frame")
         for _, name in ipairs({
             "UPDATE_SHAPESHIFT_FORM", "SPELL_UPDATE_COOLDOWN",
-            "UNIT_POWER_UPDATE", "UNIT_POWER_FREQUENT",
             "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_REGEN_DISABLED",
         }) do
             pcall(ev.RegisterEvent, ev, name)
+        end
+        for _, name in ipairs({ "UNIT_POWER_UPDATE", "UNIT_POWER_FREQUENT" }) do
+            if type(ev.RegisterUnitEvent) == "function" then
+                pcall(ev.RegisterUnitEvent, ev, name, "player")
+            else
+                pcall(ev.RegisterEvent, ev, name)
+            end
         end
         ev:SetScript("OnEvent", function(_, event, unit, powerToken)
             if event == "PLAYER_REGEN_DISABLED" then
