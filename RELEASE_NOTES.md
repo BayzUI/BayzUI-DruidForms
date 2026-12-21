@@ -1,9 +1,9 @@
-# v1.0.2
+# v1.0.3
 
 ### 한국어
-- 이벤트 수신을 `player` 유닛 전용으로 격리해 파티·공격대 전투 중 불필요한 프레임 부하를 줄였습니다.
-- 공용 게임패드·데이터 공유 라이브러리를 최신화했습니다.
+- 최근 클릭·사용한 BayzUI 창이 자동으로 최상단에 표시되도록 공용 창 포커스 관리를 추가했습니다.
+- 이동 가능한 설정 창을 게임 화면 밖으로도 자유롭게 옮길 수 있도록 화면 경계 제한을 해제했습니다.
 
 ### English
-- Scoped unit event listeners strictly to `player` to reduce frame overhead in party and raid combat.
-- Updated shared gamepad and data-sync libraries.
+- Added shared BayzUI window focus management so the most recently used window automatically rises to the front.
+- Removed strict screen-edge clamping so movable settings windows can be dragged freely past screen borders.
