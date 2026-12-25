@@ -161,8 +161,16 @@ function ns.IsValidPos(pos)
         and type(pos[4]) == "number" and math.abs(pos[4]) < math.huge
 end
 
+-- First install only: accounts that already have saved settings keep theirs (db.firstLayout marks the new ones).
+function ns.FirstLayout(db)
+    db.buttonPos = { "BOTTOM", "BOTTOM", -365, 134 }
+end
+
 function ns:InitDB()
-    if type(_G.BayzUI_DruidFormsDB) ~= "table" then _G.BayzUI_DruidFormsDB = {} end
+    if type(_G.BayzUI_DruidFormsDB) ~= "table" then
+        _G.BayzUI_DruidFormsDB = { firstLayout = 1 }
+        ns.FirstLayout(_G.BayzUI_DruidFormsDB)
+    end
     local db = _G.BayzUI_DruidFormsDB
 
     if db.outdoorForm == nil and db.useTravel ~= nil then

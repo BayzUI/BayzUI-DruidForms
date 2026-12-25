@@ -596,6 +596,7 @@ local function ensureWindow()
                                     ns.db.formBarPos = nil
                                     ns.db.manaBarPos = nil
                                     ns.db.cfgPoint = nil
+                                    if ns.db.firstLayout then ns.FirstLayout(ns.db) end
                                     ns.ApplyButton()
                                     if ns.ResetFormBarPos then ns.ResetFormBarPos() end
                                     if ns.ResetManaBarPos then ns.ResetManaBarPos() end
